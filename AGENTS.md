@@ -41,6 +41,7 @@ ScrollCap/
 5. **Accessibility**: All interactive elements need localized `accessibilityLabel`.
 6. **Code Quality**: SwiftLint + SwiftFormat enforced via pre-commit hooks.
 7. **Commits**: Conventional Commits format (`feat:`, `fix:`, `refactor:`, etc.).
+8. **CHANGELOG**: pre-commit refreshes `## [Unreleased]`; release with `npm run release` or CI `changelog-release.yml`.
 
 ## User Modes
 
