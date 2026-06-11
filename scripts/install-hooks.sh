@@ -13,10 +13,12 @@ cd "$REPO_ROOT"
 git config core.hooksPath scripts/git-hooks
 
 echo "✔ Git hooks 已激活 (scripts/git-hooks/)"
-echo "  • pre-commit  → SwiftLint + SwiftFormat + CHANGELOG [Unreleased]"
+echo "  • pre-commit  → SwiftLint + SwiftFormat"
+echo "  • post-commit → CHANGELOG [Unreleased] refresh + amend"
 echo "  • commit-msg  → Conventional Commits 格式校验"
 echo ""
 echo "  发版: npm run release:dry-run / npm run release（需 Node.js）"
+echo "  跳过 CHANGELOG: CHANGELOG_SKIP=1 git commit"
 
 # 检查工具是否安装
 MISSING=""
