@@ -13,9 +13,10 @@
 - **零第三方依赖**：完全基于 Apple 原生框架构建
 - **图像编辑**：裁剪、标注，支持 PNG/JPEG/HEIC/PDF 格式导出
 - **OCR 文字识别**：从截图中提取中英文文字
+- **历史搜索与标签**：按标题、识别文字、备注、标签或日期搜索截图，并用标签整理
 - **iCloud 同步**：跨设备截图历史云同步
 - **Widget 小组件**：桌面/锁屏一键截图
-- **多种支付方式**：App Store、Apple Pay、Stripe、微信支付、支付宝、PayPal
+- **App Store 内购**：ScrollCap Pro 通过 Apple 应用内购买，支持恢复购买
 - **未成年模式**：隐藏支付、限制使用时长、简化界面
 - **适老化模式**：大字体、大按钮、高对比度、减少动画
 
@@ -127,3 +128,10 @@ open ScrollCap.xcodeproj
 ## 许可证
 
 MIT License — 详见 [LICENSE](LICENSE)。
+
+## 网站与法律信息
+
+- [产品介绍页](docs/index.zh-Hans.html)
+- [隐私政策](docs/privacy.zh-Hans.html)
+- [支持与常见问题](docs/support.zh-Hans.html)
+- [TestFlight 与 App Store 提交清单](docs/RELEASE_CHECKLIST.md)

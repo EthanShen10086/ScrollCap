@@ -329,7 +329,7 @@ public struct ScreenshotCard: View {
             VStack(alignment: .leading, spacing: SCTheme.Spacing.sm) {
                 Image(decorative: self.image, scale: 1.0)
                     .resizable()
-                    .aspectRatio(contentMode: .fill)
+                    .scaledToFill()
                     .frame(height: 160)
                     .clipped()
                     .clipShape(RoundedRectangle(cornerRadius: SCTheme.CornerRadius.md))
