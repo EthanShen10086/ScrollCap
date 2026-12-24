@@ -13,9 +13,10 @@ A native SwiftUI scrolling screenshot tool for iOS, iPadOS, and macOS. Capture l
 - **Zero Dependencies**: Built entirely with Apple-native frameworks — no third-party libraries
 - **Image Editor**: Crop, annotate, and export in PNG/JPEG/HEIC/PDF formats
 - **OCR Text Recognition**: Extract Chinese and English text from screenshots
+- **History Search & Tags**: Search captures by title, recognized text, notes, tags or date, and organize them with tags
 - **iCloud Sync**: Cross-device screenshot history synchronization
 - **Widget**: Home Screen / Lock Screen one-tap quick capture
-- **Multiple Payment Methods**: App Store, Apple Pay, Stripe, WeChat Pay, Alipay, PayPal
+- **App Store Purchases**: ScrollCap Pro via Apple In-App Purchase with Restore Purchases
 - **Minor Mode**: Hide payments, limit usage time, simplified interface
 - **Elder-Friendly Mode**: Large fonts, large buttons, high contrast, reduced animations
 
@@ -127,3 +128,10 @@ open ScrollCap.xcodeproj
 ## License
 
 MIT License — see [LICENSE](LICENSE) for details.
+
+## Website & Legal
+
+- [Landing page](docs/index.html)
+- [Privacy Policy](docs/privacy.html)
+- [Support & FAQ](docs/support.html)
+- [TestFlight & App Store release checklist](docs/RELEASE_CHECKLIST.md)

@@ -268,3 +268,33 @@
 /* History Accessibility */
 "a11y.screenshot.label %@" = "Screenshot taken %@";
 "a11y.screenshot.hint %lld %lld %lld" = "%lld frames, %lld×%lld";
+
+/* History Search & Tags */
+"history.search.prompt" = "Search title, text, notes or tags";
+"history.noResults" = "No Matching Screenshots";
+"history.noResults.desc" = "Try a different keyword or clear the tag filters.";
+"history.filter.clear" = "Clear";
+"history.filter.tags" = "Filter by tag";
+"history.results %lld" = "%lld results";
+"history.editInfo" = "Edit Title & Tags";
+"history.info.title" = "Title";
+"history.info.title.placeholder" = "Add a title";
+"history.info.notes" = "Notes";
+"history.info.notes.placeholder" = "Add notes";
+"history.info.tags" = "Tags";
+"history.info.tags.placeholder" = "Add tags, separated by commas";
+"history.info.tags.add" = "Add";
+"history.info.tags.existing" = "Existing tags";
+"history.info.tags.remove %@" = "Remove tag %@";
+"history.info.ocr" = "Recognized Text (searchable)";
+"history.info.cancel" = "Cancel";
+"history.info.save" = "Save";
+"history.info.addHint" = "Add a title, notes or tags";
+
+/* Legal & Support */
+"paywall.legal.autorenew" = "Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel anytime in your App Store account settings.";
+"paywall.legal.terms" = "Terms of Use";
+"paywall.legal.privacy" = "Privacy Policy";
+"settings.privacyPolicy" = "Privacy Policy";
+"settings.termsOfUse" = "Terms of Use";
+"settings.support" = "Support & FAQ";

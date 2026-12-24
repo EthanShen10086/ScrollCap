@@ -268,3 +268,33 @@
 /* History Accessibility */
 "a11y.screenshot.label %@" = "截图拍摄于 %@";
 "a11y.screenshot.hint %lld %lld %lld" = "%lld 帧，%lld×%lld";
+
+/* History Search & Tags */
+"history.search.prompt" = "搜索标题、文字、备注或标签";
+"history.noResults" = "没有匹配的截图";
+"history.noResults.desc" = "换个关键词试试，或清除标签筛选。";
+"history.filter.clear" = "清除";
+"history.filter.tags" = "按标签筛选";
+"history.results %lld" = "%lld 个结果";
+"history.editInfo" = "编辑标题与标签";
+"history.info.title" = "标题";
+"history.info.title.placeholder" = "添加标题";
+"history.info.notes" = "备注";
+"history.info.notes.placeholder" = "添加备注";
+"history.info.tags" = "标签";
+"history.info.tags.placeholder" = "添加标签，用逗号分隔";
+"history.info.tags.add" = "添加";
+"history.info.tags.existing" = "已有标签";
+"history.info.tags.remove %@" = "移除标签 %@";
+"history.info.ocr" = "识别文字（可搜索）";
+"history.info.cancel" = "取消";
+"history.info.save" = "保存";
+"history.info.addHint" = "添加标题、备注或标签";
+
+/* Legal & Support */
+"paywall.legal.autorenew" = "订阅会自动续期，除非在当前订阅期结束前至少 24 小时取消。你可以随时在 App Store 账户设置中管理或取消订阅。";
+"paywall.legal.terms" = "使用条款";
+"paywall.legal.privacy" = "隐私政策";
+"settings.privacyPolicy" = "隐私政策";
+"settings.termsOfUse" = "使用条款";
+"settings.support" = "支持与常见问题";

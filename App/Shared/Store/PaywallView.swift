@@ -9,7 +9,12 @@ struct PaywallView: View {
     @State private var selectedProduct: Product?
     @State private var isPurchasing = false
     @State private var errorMessage: String?
+    #if ENABLE_EXTERNAL_PAYMENTS
+    // Third-party / backend-mediated payment methods are compiled out of App Store builds
+    // (App Store Review Guideline 3.1.1). Define ENABLE_EXTERNAL_PAYMENTS only for
+    // distribution channels where external payments are permitted.
     @State private var selectedPaymentMethod: PaymentMethod = .applePurchase
+    #endif
     @State private var showSuccessAlert = false
 
     var body: some View {
@@ -18,10 +23,13 @@ struct PaywallView: View {
                 VStack(spacing: SCTheme.Spacing.xl) {
                     self.headerSection
                     self.featuresSection
+                    #if ENABLE_EXTERNAL_PAYMENTS
                     self.paymentMethodSection
+                    #endif
                     self.pricingSection
                     self.subscriptionInfoSection
                     self.restoreButton
+                    self.legalLinksSection
                 }
                 .padding(SCTheme.Spacing.lg)
             }
@@ -104,6 +112,7 @@ struct PaywallView: View {
         }
     }
 
+    #if ENABLE_EXTERNAL_PAYMENTS
     // MARK: - Payment Method
 
     private var paymentMethodSection: some View {
@@ -155,15 +164,21 @@ struct PaywallView: View {
         .buttonStyle(ScaleButtonStyle())
     }
 
+    #endif
+
     // MARK: - Pricing
 
     private var pricingSection: some View {
         VStack(spacing: SCTheme.Spacing.md) {
+            #if ENABLE_EXTERNAL_PAYMENTS
             if self.selectedPaymentMethod == .applePurchase {
                 self.storeKitPricingSection
             } else {
                 self.externalPricingSection
             }
+            #else
+            self.storeKitPricingSection
+            #endif
         }
     }
 
@@ -200,6 +215,7 @@ struct PaywallView: View {
         }
     }
 
+    #if ENABLE_EXTERNAL_PAYMENTS
     private var externalPricingSection: some View {
         VStack(spacing: SCTheme.Spacing.md) {
             self.externalProductRow(
@@ -239,6 +255,30 @@ struct PaywallView: View {
             RoundedRectangle(cornerRadius: SCTheme.CornerRadius.md)
                 .fill(self.cardFill)
         }
+    }
+
+    #endif
+
+    // MARK: - Legal Links
+
+    /// Terms of Use (EULA) and Privacy Policy links, required for auto-renewable subscriptions.
+    private var legalLinksSection: some View {
+        VStack(spacing: SCTheme.Spacing.sm) {
+            Text("paywall.legal.autorenew")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+                .multilineTextAlignment(.center)
+
+            HStack(spacing: SCTheme.Spacing.md) {
+                Link("paywall.legal.terms", destination: LegalLinks.termsOfUse)
+                Text("·")
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+                Link("paywall.legal.privacy", destination: LegalLinks.privacyPolicy)
+            }
+            .font(SCTheme.Typography.caption)
+        }
+        .padding(.top, SCTheme.Spacing.sm)
     }
 
     // MARK: - Subscription Info
@@ -359,6 +399,7 @@ struct PaywallView: View {
         }
     }
 
+    #if ENABLE_EXTERNAL_PAYMENTS
     private func purchaseViaExternal() async {
         self.isPurchasing = true
         defer { isPurchasing = false }
@@ -416,9 +457,25 @@ struct PaywallView: View {
         }
     }
 
+    #endif
+
     // MARK: - Helpers
 
     private var cardFill: some ShapeStyle {
         self.colorScheme == .dark ? AnyShapeStyle(Color.white.opacity(0.05)) : AnyShapeStyle(Color.white.opacity(0.8))
     }
+}
+
+// MARK: - Legal Links
+
+enum LegalLinks {
+    /// Apple's standard Licensed Application End User License Agreement.
+    static let termsOfUse = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
+    /// Hosted copy of the privacy policy in the docs folder (enable GitHub Pages for docs/, or use your own domain).
+    static let privacyPolicy = URL(
+        string: "https://github.com/EthanShen10086/ScrollCap/blob/master/docs/privacy.html"
+    )!
+    static let support = URL(
+        string: "https://github.com/EthanShen10086/ScrollCap/blob/master/docs/support.html"
+    )!
 }

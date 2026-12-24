@@ -98,3 +98,113 @@ public enum CaptureMethod: String, Sendable, Codable {
         }
     }
 }
+
+// MARK: - Library Info (title / OCR text / notes / tags)
+
+/// User- and system-provided metadata used by history search and tag filtering.
+///
+/// Persisted alongside each capture record. Decoding is backward compatible:
+/// records written by older app versions (without these keys) decode with
+/// empty values instead of failing.
+public struct ScreenshotLibraryInfo: Codable, Hashable, Sendable {
+    public var title: String
+    public var ocrText: String
+    public var notes: String
+    public var tags: [String]
+
+    public static let empty = ScreenshotLibraryInfo()
+
+    public init(
+        title: String = "",
+        ocrText: String = "",
+        notes: String = "",
+        tags: [String] = []
+    ) {
+        self.title = title
+        self.ocrText = ocrText
+        self.notes = notes
+        self.tags = ScreenshotLibraryInfo.normalizedTags(tags)
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case title
+        case ocrText
+        case notes
+        case tags
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.title = try container.decodeIfPresent(String.self, forKey: .title) ?? ""
+        self.ocrText = try container.decodeIfPresent(String.self, forKey: .ocrText) ?? ""
+        self.notes = try container.decodeIfPresent(String.self, forKey: .notes) ?? ""
+        let decodedTags = try container.decodeIfPresent([String].self, forKey: .tags) ?? []
+        self.tags = ScreenshotLibraryInfo.normalizedTags(decodedTags)
+    }
+
+    public var isEmpty: Bool {
+        self.title.isEmpty && self.ocrText.isEmpty && self.notes.isEmpty && self.tags.isEmpty
+    }
+
+    /// Trims whitespace, drops empty entries and removes duplicates case-insensitively,
+    /// preserving the original order.
+    public static func normalizedTags(_ tags: [String]) -> [String] {
+        var seen = Set<String>()
+        var result: [String] = []
+        for raw in tags {
+            let tag = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !tag.isEmpty else { continue }
+            let key = tag.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+            if seen.insert(key).inserted {
+                result.append(tag)
+            }
+        }
+        return result
+    }
+
+    /// Parses a comma / Chinese comma / newline separated tag list.
+    public static func parseTags(_ text: String) -> [String] {
+        let separators = CharacterSet(charactersIn: ",，、\n")
+        return self.normalizedTags(text.components(separatedBy: separators))
+    }
+
+    /// Case- and diacritic-insensitive comparison key for a tag.
+    public static func tagKey(_ tag: String) -> String {
+        tag.trimmingCharacters(in: .whitespacesAndNewlines)
+            .folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+    }
+}
+
+/// Pure, testable matching logic for the capture history search & tag filter.
+public enum HistorySearch {
+    /// Splits a query into whitespace-separated terms (all terms must match).
+    public static func terms(from query: String) -> [String] {
+        query.split(whereSeparator: { $0.isWhitespace }).map { self.normalize(String($0)) }.filter { !$0.isEmpty }
+    }
+
+    static func normalize(_ text: String) -> String {
+        text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+    }
+
+    /// Returns `true` when every query term appears in at least one searchable field
+    /// and the item carries every selected tag. An empty query / empty tag selection matches everything.
+    public static func matches(
+        query: String,
+        selectedTags: [String],
+        fields: [String],
+        tags: [String]
+    ) -> Bool {
+        let itemTagKeys = Set(tags.map { ScreenshotLibraryInfo.tagKey($0) })
+        for tag in selectedTags where !itemTagKeys.contains(ScreenshotLibraryInfo.tagKey(tag)) {
+            return false
+        }
+
+        let terms = self.terms(from: query)
+        guard !terms.isEmpty else { return true }
+
+        let haystack = (fields + tags).map { self.normalize($0) }
+        return terms.allSatisfy { term in
+            haystack.contains { $0.contains(term) }
+        }
+    }
+}

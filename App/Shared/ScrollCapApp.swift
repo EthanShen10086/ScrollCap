@@ -95,10 +95,12 @@ struct ScrollCapApp: App {
             self.startQuickCapture()
             #endif
         case "payment":
+            #if ENABLE_EXTERNAL_PAYMENTS
             guard !self.appState.shouldHidePayment else { return }
             Task {
                 _ = await ThirdPartyPaymentService.shared.handlePaymentCallback(url: url)
             }
+            #endif
         default:
             break
         }

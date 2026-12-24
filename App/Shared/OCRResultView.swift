@@ -4,6 +4,9 @@ import SwiftUI
 
 struct OCRResultView: View {
     let image: CGImage
+    /// When set, recognized text is cached on the capture so history search can match it.
+    var screenshotID: UUID?
+    @Environment(AppState.self) private var appState
     @Environment(\.dismiss) private var dismiss
     @State private var recognizedText = ""
     @State private var isLoading = true
@@ -75,6 +78,9 @@ struct OCRResultView: View {
             let text = try await ocrService.recognizeFullText(in: self.image)
             self.recognizedText = text.isEmpty ? String(localized: "ocr.noText") : text
             if !text.isEmpty {
+                if let screenshotID {
+                    self.appState.setOCRText(text, for: screenshotID)
+                }
                 AnalyticsManager.shared.track(.ocrPerformed(characterCount: text.count))
             }
         } catch {
