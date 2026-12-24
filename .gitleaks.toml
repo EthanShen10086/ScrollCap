@@ -1,0 +1,13 @@
+title = "ScrollCap gitleaks config"
+
+# Keep the upstream default rules and extend them for this repository.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Build artifacts and generated Xcode output"
+paths = [
+  '''(?:^|/)\.build(?:/.*)?$''',
+  '''(?:^|/)DerivedData(?:/.*)?$''',
+  '''(?:^|/)xcuserdata(?:/.*)?$''',
+]

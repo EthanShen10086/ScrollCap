@@ -5,6 +5,7 @@ on:
   push:
     branches: [main, master]
 
+# This workflow commits and pushes release tags, so it needs write access.
 permissions:
   contents: write
 
@@ -24,10 +25,13 @@ jobs:
 
       - name: Decide whether to release
         id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
-          elif echo "${{ github.event.head_commit.message }}" | grep -qF '[release]'; then
+          elif echo "$HEAD_COMMIT_MESSAGE" | grep -qF '[release]'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -37,6 +41,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         env:
           RELEASE_IN_CI: '1'
+          RELEASE_BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -44,7 +49,7 @@ jobs:
           node scripts/changelog-release.mjs
           AFTER=$(git rev-parse HEAD)
           if [ "$BEFORE" != "$AFTER" ]; then
-            git push origin "${{ github.ref_name }}" --follow-tags
+            git push origin "$RELEASE_BRANCH" --follow-tags
           else
             echo "No release commit created; skip push"
           fi

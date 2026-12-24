@@ -4,9 +4,9 @@ Native SwiftUI scrolling screenshot app for iOS, iPadOS, and macOS.
 
 ## [Unreleased]
 
-**变更摘要**（自动生成）
+**变更摘要**（自动生成，发版前可删减无关项并改写）
 
-- （相对上一版本无有效提交，或均为工程类提交）
+- fix(ci): repair Dependabot paths and harden workflows
 
 ## [1.0.0] - 2026-03-20
 
