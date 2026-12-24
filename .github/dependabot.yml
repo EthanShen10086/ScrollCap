@@ -4,7 +4,22 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
   - package-ecosystem: swift
-    directory: /
+    directories:
+      - /Packages/SharedModels
+      - /Packages/DesignSystem
+      - /Packages/StitchingEngine
+      - /Packages/CaptureKit
+      - /Packages/ImageEditor
     schedule:
       interval: weekly
+    groups:
+      swift-packages:
+        group-by: dependency-name
+        patterns:
+          - "*"

@@ -3,16 +3,23 @@ name: iOS Beta (TestFlight)
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   testflight:
     runs-on: macos-15
     environment: testflight
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Check ASC secrets
         id: asc
+        env:
+          APP_STORE_CONNECT_API_KEY_ID: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
         run: |
-          if [ -z "${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}" ]; then
+          if [ -z "${APP_STORE_CONNECT_API_KEY_ID}" ]; then
             echo "configured=false" >> "$GITHUB_OUTPUT"
             echo "::notice::TestFlight skipped — configure APP_STORE_CONNECT_API_KEY_* in Environment (testflight)."
           else

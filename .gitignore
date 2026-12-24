@@ -47,3 +47,18 @@ playground.xcworkspace
 *.mobileprovision
 *.provisionprofile
 .ftp
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.p8
+*.key
+AuthKey_*.p8
+Secrets.xcconfig
+**/Secrets.xcconfig
+.netrc
+id_rsa
+id_ed25519
