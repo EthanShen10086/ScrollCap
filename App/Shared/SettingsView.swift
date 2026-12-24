@@ -146,6 +146,18 @@ struct SettingsView: View {
                         Label("settings.sourceCode", systemImage: "curlybraces")
                     }
                 }
+
+                Link(destination: LegalLinks.privacyPolicy) {
+                    Label("settings.privacyPolicy", systemImage: "hand.raised")
+                }
+
+                Link(destination: LegalLinks.termsOfUse) {
+                    Label("settings.termsOfUse", systemImage: "doc.text")
+                }
+
+                Link(destination: LegalLinks.support) {
+                    Label("settings.support", systemImage: "questionmark.circle")
+                }
             }
         }
         .navigationTitle("nav.settings")

@@ -11,12 +11,14 @@ struct ScreenshotDetailView: View {
     @State private var showExport = false
     @State private var showOCR = false
     @State private var showPaywall = false
+    @State private var showInfoEditor = false
 
     var body: some View {
         GeometryReader { geometry in
             VStack(spacing: SCTheme.Spacing.md) {
                 self.imagePreview(in: geometry)
                 self.metadataBar
+                self.libraryInfoBar
 
                 if self.userMode == .elder {
                     self.elderActionButtons
@@ -62,6 +64,12 @@ struct ScreenshotDetailView: View {
                             Label("detail.export", systemImage: "square.and.arrow.up")
                         }
 
+                        Button {
+                            self.showInfoEditor = true
+                        } label: {
+                            Label("history.editInfo", systemImage: "tag")
+                        }
+
                         Button(role: .destructive) {
                             self.appState.removeScreenshot(self.screenshot)
                         } label: {
@@ -91,8 +99,67 @@ struct ScreenshotDetailView: View {
                 ExportSheet(screenshot: self.screenshot)
             }
             .sheet(isPresented: self.$showOCR) {
-                OCRResultView(image: self.screenshot.image)
+                OCRResultView(image: self.screenshot.image, screenshotID: self.screenshot.id)
             }
+            .sheet(isPresented: self.$showInfoEditor) {
+                CaptureInfoEditorView(screenshotID: self.screenshot.id)
+            }
+    }
+
+    private var currentInfo: ScreenshotLibraryInfo {
+        self.appState.info(for: self.screenshot.id)
+    }
+
+    private var libraryInfoBar: some View {
+        let info = self.currentInfo
+        return Button {
+            self.showInfoEditor = true
+        } label: {
+            VStack(alignment: .leading, spacing: SCTheme.Spacing.sm) {
+                HStack(spacing: SCTheme.Spacing.sm) {
+                    Image(systemName: "tag")
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                    if info.title.isEmpty && info.tags.isEmpty && info.notes.isEmpty {
+                        Text("history.info.addHint")
+                            .foregroundStyle(.secondary)
+                    } else if !info.title.isEmpty {
+                        Text(info.title)
+                            .fontWeight(.medium)
+                            .lineLimit(1)
+                    }
+                    Spacer()
+                    Image(systemName: "pencil")
+                        .font(.caption)
+                        .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
+                }
+                .font(self.userMode == .elder ? .body : SCTheme.Typography.caption)
+
+                if !info.tags.isEmpty {
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: SCTheme.Spacing.sm) {
+                            ForEach(info.tags, id: \.self) { tag in
+                                TagChip(title: tag)
+                            }
+                        }
+                    }
+                }
+
+                if !info.notes.isEmpty {
+                    Text(info.notes)
+                        .font(self.userMode == .elder ? .body : SCTheme.Typography.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(3)
+                        .multilineTextAlignment(.leading)
+                }
+            }
+            .padding(SCTheme.Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: SCTheme.CornerRadius.lg))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text("history.editInfo"))
     }
 
     private func imagePreview(in geometry: GeometryProxy) -> some View {
@@ -173,6 +240,9 @@ struct ScreenshotDetailView: View {
                 self.elderActionButton(title: String(localized: "detail.edit"), icon: "pencil", color: .orange) {
                     self.proAction(.imageEditor) { self.showEditor = true }
                 }
+                self.elderActionButton(title: String(localized: "history.editInfo"), icon: "tag", color: .teal) {
+                    self.showInfoEditor = true
+                }
             }
         }
         .padding(.top, SCTheme.Spacing.sm)
@@ -207,6 +277,14 @@ struct ScreenshotDetailView: View {
                         .labelStyle(.iconOnly)
                 }
                 .accessibilityLabel(Text("detail.export"))
+
+                Button {
+                    self.showInfoEditor = true
+                } label: {
+                    Label("history.editInfo", systemImage: "tag")
+                        .labelStyle(.iconOnly)
+                }
+                .accessibilityLabel(Text("history.editInfo"))
 
                 Button(role: .destructive) {
                     self.appState.removeScreenshot(self.screenshot)

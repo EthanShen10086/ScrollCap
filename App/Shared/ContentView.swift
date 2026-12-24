@@ -5,11 +5,16 @@ struct ContentView: View {
     @Environment(AppState.self) private var appState
 
     var body: some View {
-        #if os(macOS)
-        self.macOSLayout
-        #elseif os(iOS)
-        self.iOSLayout
-        #endif
+        Group {
+            #if os(macOS)
+            self.macOSLayout
+            #elseif os(iOS)
+            self.iOSLayout
+            #endif
+        }
+        .task {
+            self.appState.loadHistoryIfNeeded()
+        }
     }
 
     // MARK: - macOS
