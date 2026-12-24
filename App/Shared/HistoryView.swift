@@ -206,7 +206,7 @@ struct HistoryScreenshotCard: View {
             VStack(alignment: .leading, spacing: SCTheme.Spacing.sm) {
                 Image(decorative: self.screenshot.thumbnail, scale: 1.0)
                     .resizable()
-                    .aspectRatio(contentMode: .fill)
+                    .scaledToFill()
                     .frame(height: 160)
                     .clipped()
                     .clipShape(RoundedRectangle(cornerRadius: SCTheme.CornerRadius.md))
