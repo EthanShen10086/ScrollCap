@@ -3,7 +3,8 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+      open-pull-requests-limit: 3
     groups:
       github-actions:
         patterns:
@@ -17,7 +18,8 @@ updates:
       - /Packages/CaptureKit
       - /Packages/ImageEditor
     schedule:
-      interval: weekly
+      interval: monthly
+      open-pull-requests-limit: 3
     groups:
       swift-packages:
         group-by: dependency-name
